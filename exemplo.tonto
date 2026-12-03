@@ -1,0 +1,67 @@
+package Exemplo_Padroes_Tonto
+
+// 1. Subkind Pattern (completo: kind + >= 2 subkinds + genset com specifics)
+kind Vehicle
+subkind Car specializes Vehicle
+subkind Motorcycle specializes Vehicle
+
+disjoint complete genset Vehicle_Subkinds {
+    general Vehicle
+    specifics Car, Motorcycle
+}
+
+// 2. Role Pattern (completo: kind + >= 2 roles + genset sem disjoint)
+kind Person
+role Student specializes Person
+role Employee specializes Person
+
+complete genset Person_Roles {
+    general Person
+    specifics Student, Employee
+}
+
+// 3. Phase Pattern (completo: kind + >= 2 phases + genset disjoint)
+kind LifeStage
+phase Child specializes LifeStage
+phase Adult specializes LifeStage
+
+disjoint complete genset Life_Phases {
+    general LifeStage
+    specifics Child, Adult
+}
+
+// 4. Relator Pattern (completo: relator com >= 2 @mediation e >= 1 @material)
+kind Company
+role Employer specializes Company
+role Worker specializes Company
+
+relator Employment {
+    @mediation [1..*] -- [1..*] Employer
+    @mediation [1..*] -- [1..*] Worker
+}
+
+@material relation Employer [1..*] -- [1..*] Worker
+
+// 5. Mode Pattern (completo: mode com @characterization e @externalDependence)
+kind Skill
+kind Project
+
+mode Competence specializes Skill {
+    @characterization [1] -- [1] Skill
+    @externalDependence [1..*] -- [1] Project
+}
+
+// 6. RoleMixin Pattern (completo: roleMixin + roles de kinds distintos + genset)
+kind Organization
+role Supplier specializes Organization
+role Customer specializes Organization
+
+roleMixin CommercialPartner
+
+role Supplier specializes Organization, CommercialPartner
+role Customer specializes Person, CommercialPartner
+
+disjoint complete genset Commercial_Roles {
+    general CommercialPartner
+    specifics Supplier, Customer
+}

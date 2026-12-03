@@ -1,0 +1,52 @@
+package Teste_Sobrecarga_Coercao
+
+// 1. Subkind Pattern incompleto: apenas 1 subkind e sem genset
+// Esperado: sobrecarga em Subkind Pattern + coercao inferindo genset
+kind Animal
+subkind Dog specializes Animal
+
+// 2. Role Pattern com erro em genset: 'disjoint' nao se aplica a roles
+// Esperado: sobrecarga em Role Pattern + coercao removendo 'disjoint'
+kind Person
+role Driver specializes Person
+role Passenger specializes Person
+
+disjoint complete genset Person_Roles {
+    general Person
+    specifics Driver, Passenger
+}
+
+// 3. Phase Pattern incompleto: apenas 1 phase e genset sem 'disjoint' obrigatorio
+// Esperado: sobrecarga em Phase Pattern + coercao forcando 'disjoint'
+kind Device
+phase ActiveDevice specializes Device
+
+complete genset Device_Phases {
+    general Device
+    specifics ActiveDevice
+}
+
+// 4. Relator Pattern incompleto: apenas 1 @mediation e sem relacao @material
+// Esperado: sobrecarga em Relator Pattern + coercao registrando @material sintetica
+kind University
+role Student specializes Person
+role Institution specializes University
+
+relator Enrollment {
+    @mediation [1..*] -- [1..*] Student
+}
+
+// 5. Mode Pattern incompleto: faltando @externalDependence
+// Esperado: sobrecarga em Mode Pattern + coercao inferindo @externalDependence
+kind Patient
+
+mode Symptom specializes Patient {
+    @characterization [1] -- [1] Patient
+}
+
+// 6. RoleMixin Pattern incompleto: roles herdando do mesmo kind (Person) e sem genset
+// Esperado: sobrecarga em RoleMixin Pattern + coercao criando genset
+roleMixin InsuredParty
+
+role PolicyHolder specializes Person, InsuredParty
+role Beneficiary specializes Person, InsuredParty

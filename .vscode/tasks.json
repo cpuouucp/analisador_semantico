@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build TONTO Semantic Analyzer (make)",
+      "type": "shell",
+      "command": "make",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Run exemplo.tonto (make run)",
+      "type": "shell",
+      "command": "make run",
+      "dependsOn": "Build TONTO Semantic Analyzer (make)",
+      "group": "test",
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Clean build artifacts (make clean)",
+      "type": "shell",
+      "command": "make clean",
+      "problemMatcher": []
+    }
+  ]
+}
