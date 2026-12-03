@@ -6,6 +6,10 @@ O projeto realiza a verificação formal de modelos ontológicos, identificando 
 
 ---
 
+ ![arquitetura_do_analisador_semantico](image.png)
+ obs:. "imagem meramente ilustrativa gerada pela IA"
+
+
 ## 1. Arquitetura do Projeto
 
 O compilador foi projetado seguindo princípios de **Orientação a Objetos** e separação de responsabilidades:
@@ -79,3 +83,4 @@ Ao processar um arquivo `.tonto`, o analisador exibe um relatório estruturado e
 1. **`[1] PADROES COMPLETOS IDENTIFICADOS`:** Lista os padrões canônicos integralmente satisfeitos e a linha correspondente.
 2. **`[2] PADROES INCOMPLETOS IDENTIFICADOS POR SOBRECARGA`:** Lista os padrões parcialmente reconhecidos e especifica o que falta ou diverge da regra.
 3. **`[3] DIAGNOSTICOS, COERCOES E ERROS`:** Apresenta erros léxicos/sintáticos/semânticos, avisos de sobrecarga, coerções aplicadas com sugestões de correção e o resumo numérico final.
+
